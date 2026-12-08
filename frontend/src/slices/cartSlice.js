@@ -1,16 +1,43 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = localStorage.getItem('cart')
-    ? JSON.parse(localStorage.getItem('cart'))
-    : { cartItems: [], shippingAddress: {}, paymentMethod: 'PayPal' };
+const EMPTY_CART = { cartItems: [], shippingAddress: {}, paymentMethod: 'PayPal' };
 
-const addDecimals = (num) => {
-    return (Math.round(num * 100) / 100).toFixed(2);
+const addDecimals = (num) => (Math.round(num * 100) / 100).toFixed(2);
+
+/** Derived prices always come from the items, never from stored values. */
+const priceFields = (cartItems) => {
+    const itemsPrice = cartItems.reduce((acc, item) => acc + item.price * item.qty, 0);
+    const shippingPrice = cartItems.length && itemsPrice > 100 ? 0 : 10;
+    const taxPrice = 0.15 * itemsPrice;
+    return {
+        itemsPrice: addDecimals(itemsPrice),
+        shippingPrice: addDecimals(cartItems.length ? shippingPrice : 0),
+        taxPrice: addDecimals(taxPrice),
+        totalPrice: addDecimals(itemsPrice + (cartItems.length ? shippingPrice : 0) + taxPrice),
+    };
+};
+
+const loadCart = () => {
+    try {
+        const saved = localStorage.getItem('cart');
+        if (!saved) return EMPTY_CART;
+        const parsed = JSON.parse(saved);
+        const cartItems = Array.isArray(parsed.cartItems) ? parsed.cartItems : [];
+        return { ...EMPTY_CART, ...parsed, cartItems, ...priceFields(cartItems) };
+    } catch {
+        return EMPTY_CART;
+    }
+};
+
+/** One place recalculates every derived price so removals and clears stay correct. */
+const recalculate = (state) => {
+    Object.assign(state, priceFields(state.cartItems));
+    localStorage.setItem('cart', JSON.stringify(state));
 };
 
 const cartSlice = createSlice({
     name: 'cart',
-    initialState,
+    initialState: loadCart(),
     reducers: {
         addToCart: (state, action) => {
             const item = action.payload;
@@ -23,24 +50,11 @@ const cartSlice = createSlice({
             } else {
                 state.cartItems = [...state.cartItems, item];
             }
-
-            // Calculate prices
-            state.itemsPrice = addDecimals(
-                state.cartItems.reduce((acc, item) => acc + item.price * item.qty, 0)
-            );
-            state.shippingPrice = addDecimals(state.itemsPrice > 100 ? 0 : 10);
-            state.taxPrice = addDecimals(Number((0.15 * state.itemsPrice).toFixed(2)));
-            state.totalPrice = (
-                Number(state.itemsPrice) +
-                Number(state.shippingPrice) +
-                Number(state.taxPrice)
-            ).toFixed(2);
-
-            localStorage.setItem('cart', JSON.stringify(state));
+            recalculate(state);
         },
         removeFromCart: (state, action) => {
             state.cartItems = state.cartItems.filter((x) => x._id !== action.payload);
-            localStorage.setItem('cart', JSON.stringify(state));
+            recalculate(state);
         },
         saveShippingAddress: (state, action) => {
             state.shippingAddress = action.payload;
@@ -50,9 +64,9 @@ const cartSlice = createSlice({
             state.paymentMethod = action.payload;
             localStorage.setItem('cart', JSON.stringify(state));
         },
-        clearCartItems: (state, action) => {
+        clearCartItems: (state) => {
             state.cartItems = [];
-            localStorage.setItem('cart', JSON.stringify(state));
+            recalculate(state);
         },
     },
 });

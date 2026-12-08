@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { useLoginMutation } from '../slices/usersApiSlice';
 import { setCredentials } from '../slices/authSlice';
 import { toast } from 'react-toastify';
@@ -88,32 +88,32 @@ const LoginScreen = () => {
             {/* Success Animation Overlay - High z-index when active */}
             <AnimatePresence>
                 {loginSuccess && (
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="fixed inset-0 bg-green-500/20 backdrop-blur-sm flex items-center justify-center pointer-events-none"
                         style={{ zIndex: 9999 }}
                     >
-                        <motion.div
+                        <Motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             className="bg-white rounded-full p-8 shadow-2xl pointer-events-none"
                         >
-                            <motion.div
+                            <Motion.div
                                 initial={{ pathLength: 0 }}
                                 animate={{ pathLength: 1 }}
                                 transition={{ duration: 0.8, ease: "easeInOut" }}
                             >
                                 <FaCheck className="text-6xl text-green-500" />
-                            </motion.div>
-                        </motion.div>
-                    </motion.div>
+                            </Motion.div>
+                        </Motion.div>
+                    </Motion.div>
                 )}
             </AnimatePresence>
 
             {/* Main Content - Interactive layer with high z-index */}
-            <motion.div
+            <Motion.div
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -127,7 +127,7 @@ const LoginScreen = () => {
                     
                     <AnimatePresence mode="wait">
                         {!showForgotPassword ? (
-                            <motion.div
+                            <Motion.div
                                 key="login"
                                 initial={{ opacity: 0, x: 0 }}
                                 animate={{ opacity: 1, x: 0 }}
@@ -136,7 +136,7 @@ const LoginScreen = () => {
                                 className="pointer-events-auto"
                             >
                                 {/* Header */}
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.2, duration: 0.6 }}
@@ -144,48 +144,48 @@ const LoginScreen = () => {
                                 >
                                     <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
                                     <p className="text-white/70">Sign in to your account</p>
-                                </motion.div>
+                                </Motion.div>
 
                                 {/* Social Login Buttons - Ensure full interactivity */}
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.3, duration: 0.6 }}
                                     className="space-y-3 mb-6 pointer-events-auto"
                                 >
-                                    <motion.button
+                                    <Motion.button
                                         whileHover={{ scale: 1.02, backgroundColor: "rgba(219, 68, 55, 0.1)" }}
                                         whileTap={{ scale: 0.98 }}
                                         className="w-full bg-white/5 hover:bg-red-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
                                         type="button"
                                     >
-                                        <motion.div
+                                        <Motion.div
                                             whileHover={{ y: -2, rotate: [0, -10, 10, 0] }}
                                             transition={{ type: "spring", stiffness: 400 }}
                                         >
                                             <FaGoogle className="text-red-400 group-hover:text-red-300" />
-                                        </motion.div>
+                                        </Motion.div>
                                         <span>Continue with Google</span>
-                                    </motion.button>
+                                    </Motion.button>
                                     
-                                    <motion.button
+                                    <Motion.button
                                         whileHover={{ scale: 1.02, backgroundColor: "rgba(24, 119, 242, 0.1)" }}
                                         whileTap={{ scale: 0.98 }}
                                         className="w-full bg-white/5 hover:bg-blue-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
                                         type="button"
                                     >
-                                        <motion.div
+                                        <Motion.div
                                             whileHover={{ y: -2, rotate: [0, -10, 10, 0] }}
                                             transition={{ type: "spring", stiffness: 400 }}
                                         >
                                             <FaFacebook className="text-blue-400 group-hover:text-blue-300" />
-                                        </motion.div>
+                                        </Motion.div>
                                         <span>Continue with Facebook</span>
-                                    </motion.button>
-                                </motion.div>
+                                    </Motion.button>
+                                </Motion.div>
 
                                 {/* Divider */}
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0, scaleX: 0 }}
                                     animate={{ opacity: 1, scaleX: 1 }}
                                     transition={{ delay: 0.4, duration: 0.6 }}
@@ -197,18 +197,18 @@ const LoginScreen = () => {
                                     <div className="relative flex justify-center text-sm">
                                         <span className="px-4 bg-transparent text-white/70">or continue with email</span>
                                     </div>
-                                </motion.div>
+                                </Motion.div>
 
                                 {/* Form - Ensure all inputs and buttons are interactive */}
                                 <form onSubmit={submitHandler} className="space-y-6 pointer-events-auto">
                                     {/* Email Input */}
-                                    <motion.div
+                                    <Motion.div
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.5, duration: 0.6 }}
                                         className="relative"
                                     >
-                                        <motion.input
+                                        <Motion.input
                                             type="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
@@ -222,7 +222,7 @@ const LoginScreen = () => {
                                             animate={errors.email ? { x: [-10, 10, -10, 10, 0] } : {}}
                                             transition={{ duration: 0.4 }}
                                         />
-                                        <motion.label
+                                        <Motion.label
                                             className={`absolute left-4 transition-all duration-300 pointer-events-none ${
                                                 emailFocused || email ? 
                                                 'top-2 text-xs text-blue-400' : 
@@ -234,9 +234,9 @@ const LoginScreen = () => {
                                             }}
                                         >
                                             Email Address
-                                        </motion.label>
+                                        </Motion.label>
                                         {/* Animated underline */}
-                                        <motion.div
+                                        <Motion.div
                                             className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400"
                                             initial={{ width: 0 }}
                                             animate={{ width: emailFocused ? '100%' : 0 }}
@@ -245,26 +245,26 @@ const LoginScreen = () => {
                                         {/* Error message */}
                                         <AnimatePresence>
                                             {errors.email && (
-                                                <motion.div
+                                                <Motion.div
                                                     initial={{ opacity: 0, y: -10 }}
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: -10 }}
                                                     className="absolute -bottom-6 left-0 text-red-400 text-xs"
                                                 >
                                                     {errors.email}
-                                                </motion.div>
+                                                </Motion.div>
                                             )}
                                         </AnimatePresence>
-                                    </motion.div>
+                                    </Motion.div>
 
                                     {/* Password Input */}
-                                    <motion.div
+                                    <Motion.div
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.6, duration: 0.6 }}
                                         className="relative"
                                     >
-                                        <motion.input
+                                        <Motion.input
                                             type={showPassword ? "text" : "password"}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
@@ -278,7 +278,7 @@ const LoginScreen = () => {
                                             animate={errors.password ? { x: [-10, 10, -10, 10, 0] } : {}}
                                             transition={{ duration: 0.4 }}
                                         />
-                                        <motion.label
+                                        <Motion.label
                                             className={`absolute left-4 transition-all duration-300 pointer-events-none ${
                                                 passwordFocused || password ? 
                                                 'top-2 text-xs text-blue-400' : 
@@ -290,8 +290,8 @@ const LoginScreen = () => {
                                             }}
                                         >
                                             Password
-                                        </motion.label>
-                                        <motion.button
+                                        </Motion.label>
+                                        <Motion.button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
                                             className="absolute right-4 top-4 text-white/70 hover:text-white transition-colors"
@@ -299,9 +299,9 @@ const LoginScreen = () => {
                                             whileTap={{ scale: 0.9 }}
                                         >
                                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-                                        </motion.button>
+                                        </Motion.button>
                                         {/* Animated underline */}
-                                        <motion.div
+                                        <Motion.div
                                             className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400"
                                             initial={{ width: 0 }}
                                             animate={{ width: passwordFocused ? '100%' : 0 }}
@@ -310,20 +310,20 @@ const LoginScreen = () => {
                                         {/* Error message */}
                                         <AnimatePresence>
                                             {errors.password && (
-                                                <motion.div
+                                                <Motion.div
                                                     initial={{ opacity: 0, y: -10 }}
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: -10 }}
                                                     className="absolute -bottom-6 left-0 text-red-400 text-xs"
                                                 >
                                                     {errors.password}
-                                                </motion.div>
+                                                </Motion.div>
                                             )}
                                         </AnimatePresence>
-                                    </motion.div>
+                                    </Motion.div>
 
                                     {/* Forgot Password Link - Ensure clickability */}
-                                    <motion.div
+                                    <Motion.div
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.7, duration: 0.6 }}
@@ -336,10 +336,10 @@ const LoginScreen = () => {
                                         >
                                             Forgot Password?
                                         </button>
-                                    </motion.div>
+                                    </Motion.div>
 
                                     {/* Submit Button - Ensure full clickability */}
-                                    <motion.button
+                                    <Motion.button
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.8, duration: 0.6 }}
@@ -350,7 +350,7 @@ const LoginScreen = () => {
                                         className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden pointer-events-auto cursor-pointer"
                                     >
                                         {isLoading ? (
-                                            <motion.div
+                                            <Motion.div
                                                 animate={{ rotate: 360 }}
                                                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                                                 className="w-6 h-6 border-2 border-white border-t-transparent rounded-full mx-auto"
@@ -358,11 +358,11 @@ const LoginScreen = () => {
                                         ) : (
                                             'Sign In'
                                         )}
-                                    </motion.button>
+                                    </Motion.button>
                                 </form>
 
                                 {/* Register Link - Ensure clickability */}
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.9, duration: 0.6 }}
@@ -375,11 +375,11 @@ const LoginScreen = () => {
                                     >
                                         Sign Up
                                     </Link>
-                                </motion.div>
-                            </motion.div>
+                                </Motion.div>
+                            </Motion.div>
                         ) : (
                             /* Forgot Password Form - Ensure full interactivity */
-                            <motion.div
+                            <Motion.div
                                 key="forgot"
                                 initial={{ opacity: 0, x: 50 }}
                                 animate={{ opacity: 1, x: 0 }}
@@ -394,7 +394,7 @@ const LoginScreen = () => {
 
                                 {!resetSent ? (
                                     <form onSubmit={handleForgotPassword} className="space-y-6 pointer-events-auto">
-                                        <motion.div
+                                        <Motion.div
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: 0.1, duration: 0.6 }}
@@ -408,15 +408,15 @@ const LoginScreen = () => {
                                                 placeholder="Enter your email address"
                                                 required
                                             />
-                                            <motion.div
+                                            <Motion.div
                                                 className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400"
                                                 initial={{ width: 0 }}
                                                 animate={{ width: resetEmail ? '100%' : 0 }}
                                                 transition={{ duration: 0.3 }}
                                             />
-                                        </motion.div>
+                                        </Motion.div>
                                         
-                                        <motion.button
+                                        <Motion.button
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: 0.2, duration: 0.6 }}
@@ -426,25 +426,25 @@ const LoginScreen = () => {
                                             className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl pointer-events-auto cursor-pointer"
                                         >
                                             Send Reset Link
-                                        </motion.button>
+                                        </Motion.button>
                                     </form>
                                 ) : (
-                                    <motion.div
+                                    <Motion.div
                                         initial={{ scale: 0.8, opacity: 0 }}
                                         animate={{ scale: 1, opacity: 1 }}
                                         className="text-center py-8"
                                     >
-                                        <motion.div
+                                        <Motion.div
                                             initial={{ scale: 0 }}
                                             animate={{ scale: 1 }}
                                             transition={{ delay: 0.2, type: "spring" }}
                                             className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
                                         >
                                             <FaCheck className="text-white text-2xl" />
-                                        </motion.div>
+                                        </Motion.div>
                                         <h3 className="text-xl font-semibold text-white mb-2">Email Sent!</h3>
                                         <p className="text-white/70">Check your inbox for reset instructions</p>
-                                    </motion.div>
+                                    </Motion.div>
                                 )}
 
                                 <button
@@ -453,11 +453,11 @@ const LoginScreen = () => {
                                 >
                                     ← Back to Login
                                 </button>
-                            </motion.div>
+                            </Motion.div>
                         )}
                     </AnimatePresence>
                 </div>
-            </motion.div>
+            </Motion.div>
         </div>
     );
 };

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useProfileMutation } from '../slices/usersApiSlice';
 import { setCredentials } from '../slices/authSlice';
@@ -10,25 +10,18 @@ import { FaTimes } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const ProfileScreen = () => {
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-
     const dispatch = useDispatch();
 
     const { userInfo } = useSelector((state) => state.auth);
 
+    const [name, setName] = useState(userInfo?.name || '');
+    const [email, setEmail] = useState(userInfo?.email || '');
+    const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+
     const [updateProfile, { isLoading: loadingUpdateProfile }] = useProfileMutation();
 
     const { data: orders, isLoading: loadingOrders, error: errorOrders } = useGetMyOrdersQuery();
-
-    useEffect(() => {
-        if (userInfo) {
-            setName(userInfo.name);
-            setEmail(userInfo.email);
-        }
-    }, [userInfo]);
 
     const submitHandler = async (e) => {
         e.preventDefault();

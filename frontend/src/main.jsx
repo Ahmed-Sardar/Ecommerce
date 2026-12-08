@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   createBrowserRouter,
@@ -11,21 +11,22 @@ import store from './store';
 import App from './App.jsx';
 import './index.css';
 import HomeScreen from './screens/HomeScreen';
-import ProductScreen from './screens/ProductScreen';
-import CartScreen from './screens/CartScreen';
-import LoginScreen from './screens/LoginScreen';
-import RegisterScreen from './screens/RegisterScreen';
-import ShippingScreen from './screens/ShippingScreen';
-import PaymentScreen from './screens/PaymentScreen';
-import PlaceOrderScreen from './screens/PlaceOrderScreen';
-import OrderScreen from './screens/OrderScreen';
-import ProfileScreen from './screens/ProfileScreen';
-import ProtectedRoute from './components/ProtectedRoute'; // Need to create
-import AdminRoute from './components/AdminRoute'; // Need to create
-import ProductListScreen from './screens/admin/ProductListScreen';
-import ProductEditScreen from './screens/admin/ProductEditScreen';
-import UserListScreen from './screens/admin/UserListScreen';
-import OrderListScreen from './screens/admin/OrderListScreen';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
+
+const ProductScreen = lazy(() => import('./screens/ProductScreen'));
+const CartScreen = lazy(() => import('./screens/CartScreen'));
+const LoginScreen = lazy(() => import('./screens/LoginScreen'));
+const RegisterScreen = lazy(() => import('./screens/RegisterScreen'));
+const ShippingScreen = lazy(() => import('./screens/ShippingScreen'));
+const PaymentScreen = lazy(() => import('./screens/PaymentScreen'));
+const PlaceOrderScreen = lazy(() => import('./screens/PlaceOrderScreen'));
+const OrderScreen = lazy(() => import('./screens/OrderScreen'));
+const ProfileScreen = lazy(() => import('./screens/ProfileScreen'));
+const ProductListScreen = lazy(() => import('./screens/admin/ProductListScreen'));
+const ProductEditScreen = lazy(() => import('./screens/admin/ProductEditScreen'));
+const UserListScreen = lazy(() => import('./screens/admin/UserListScreen'));
+const OrderListScreen = lazy(() => import('./screens/admin/OrderListScreen'));
 
 const router = createBrowserRouter(
   createRoutesFromElements(

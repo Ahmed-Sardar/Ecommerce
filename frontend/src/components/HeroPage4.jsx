@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { FiArrowDown } from 'react-icons/fi';
 
@@ -11,7 +11,7 @@ const FlipCard = ({ front, back, delay = 0 }) => {
     }, [delay]);
     return (
         <div style={{ perspective: 800 }} className="w-24 h-32 cursor-pointer" onClick={() => setFlipped(f => !f)}>
-            <motion.div
+            <Motion.div
                 style={{ transformStyle: 'preserve-3d' }}
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -29,7 +29,7 @@ const FlipCard = ({ front, back, delay = 0 }) => {
                 >
                     {back}
                 </div>
-            </motion.div>
+            </Motion.div>
         </div>
     );
 };
@@ -84,7 +84,7 @@ const HeroPage4 = () => {
     return (
         <div className="relative w-full h-screen overflow-hidden">
             <AnimatePresence mode="wait">
-                <motion.div
+                <Motion.div
                     key={current}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -92,31 +92,31 @@ const HeroPage4 = () => {
                     transition={{ duration: 1 }}
                     className="absolute inset-0"
                 >
-                    <motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
+                    <Motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
                         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.bg})` }} />
                         <div className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} opacity-75`} />
                         <div className="absolute inset-0 bg-black/20" />
-                    </motion.div>
-                </motion.div>
+                    </Motion.div>
+                </Motion.div>
             </AnimatePresence>
 
             {/* Animated background blobs */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
-                <motion.div
+                <Motion.div
                     animate={{ rotate: 360, scale: [1, 1.15, 1] }}
                     transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
                     className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-yellow-300/20 blur-2xl"
                 />
-                <motion.div
+                <Motion.div
                     animate={{ rotate: -360, scale: [1.1, 1, 1.1] }}
                     transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
                     className="absolute -bottom-32 -left-16 w-96 h-96 rounded-full bg-green-300/15 blur-2xl"
                 />
             </div>
 
-            <motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
+            <Motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
                 <AnimatePresence mode="wait">
-                    <motion.div
+                    <Motion.div
                         key={current}
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -125,34 +125,34 @@ const HeroPage4 = () => {
                         className="container mx-auto px-8 md:px-16 max-w-6xl"
                     >
                         <div className="max-w-xl">
-                            <motion.span
+                            <Motion.span
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2, duration: 0.5 }}
                                 className="block text-xs font-black tracking-[0.3em] uppercase text-white/80 mb-5"
                             >
                                 {slide.tagline}
-                            </motion.span>
+                            </Motion.span>
 
-                            <motion.h1
+                            <Motion.h1
                                 initial={{ opacity: 0, y: 24 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.35, duration: 0.7 }}
                                 className="text-5xl md:text-6xl lg:text-7xl font-heading font-black text-white leading-[1.0] mb-6 whitespace-pre-line"
                             >
                                 {slide.headline}
-                            </motion.h1>
+                            </Motion.h1>
 
-                            <motion.p
+                            <Motion.p
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.5, duration: 0.5 }}
                                 className="text-white/80 text-base md:text-lg max-w-sm mb-10 leading-relaxed font-medium"
                             >
                                 {slide.description}
-                            </motion.p>
+                            </Motion.p>
 
-                            <motion.div
+                            <Motion.div
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.65, duration: 0.5 }}
@@ -164,10 +164,10 @@ const HeroPage4 = () => {
                                     {slide.cta.text}
                                     <span className="w-6 h-6 rounded-full bg-black/10 flex items-center justify-center text-xs">→</span>
                                 </Link>
-                            </motion.div>
+                            </Motion.div>
 
                             {/* Flip cards */}
-                            <motion.div
+                            <Motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.8, duration: 0.5 }}
@@ -176,11 +176,11 @@ const HeroPage4 = () => {
                                 <FlipCard front={slide.flipFront} back={slide.flipBack} delay={0} />
                                 <FlipCard front="HOT" back="PICK" delay={200} />
                                 <FlipCard front="★★★" back="SALE" delay={400} />
-                            </motion.div>
+                            </Motion.div>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </AnimatePresence>
-            </motion.div>
+            </Motion.div>
 
             <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-20">
                 {slides.map((_, i) => (
@@ -190,12 +190,12 @@ const HeroPage4 = () => {
                 ))}
             </div>
 
-            <motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
+            <Motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
                 <span className="text-white/50 text-[10px] tracking-[0.2em] uppercase">Scroll to Discover</span>
-                <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
+                <Motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
                     <FiArrowDown className="text-white/50 text-lg" />
-                </motion.div>
-            </motion.div>
+                </Motion.div>
+            </Motion.div>
         </div>
     );
 };

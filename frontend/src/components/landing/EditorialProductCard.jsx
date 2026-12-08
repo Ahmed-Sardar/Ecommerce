@@ -1,16 +1,18 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { FiPlus, FiCheck, FiStar, FiArrowUpRight } from 'react-icons/fi';
+import { FiPlus, FiCheck, FiStar, FiArrowUpRight, FiMaximize2 } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import { addToCart } from '../../slices/cartSlice';
 import { money, productImage } from './catalogUtils';
+import QuickView from '../experience/QuickView';
 
 const EditorialProductCard = ({ product, number }) => {
     const dispatch = useDispatch();
+    const [quickView, setQuickView] = useState(false);
     const quantity = useSelector((state) => state.cart.cartItems.find((item) => item._id === product._id)?.qty || 0);
     const soldOut = product.countInStock <= 0;
     const atLimit = quantity >= product.countInStock;
-    const secondary = product.images?.find((image) => image !== product.image);
     const add = () => {
         if (soldOut || atLimit) return;
         dispatch(addToCart({ ...product, qty: quantity + 1 }));
@@ -23,9 +25,11 @@ const EditorialProductCard = ({ product, number }) => {
             <Link to={`/product/${product._id}`} className="luxe-product-image" aria-label={`View ${product.name}`}>
                 <img src={productImage(product.image, 700)} alt={product.name} loading="lazy" decoding="async"
                     onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/placeholder.svg'; }} />
-                {secondary && <img className="luxe-secondary-image" src={productImage(secondary, 700)} alt="" loading="lazy" decoding="async"
-                    onError={(event) => { event.currentTarget.style.display = 'none'; }} />}
+                <span className="luxe-product-sheen" aria-hidden="true" />
             </Link>
+            <button type="button" className="luxe-quick" onClick={() => setQuickView(true)} aria-label={`Quick view ${product.name}`}>
+                <FiMaximize2 aria-hidden="true" /> <span>Quick view</span>
+            </button>
             <button type="button" className={`luxe-add ${quantity ? 'has-product' : ''}`} onClick={add}
                 disabled={soldOut || atLimit} aria-label={soldOut ? `${product.name} is sold out` : atLimit ? `All available ${product.name} are in your bag` : `Add ${product.name} to bag`}>
                 <span>{soldOut ? 'Sold out' : atLimit ? 'In your bag' : 'Add to bag'}</span>
@@ -39,6 +43,7 @@ const EditorialProductCard = ({ product, number }) => {
         <p className="luxe-price">{money(product.price)}
             {product.originalPrice > product.price && <del>{money(product.originalPrice)}</del>}
         </p>
+        {quickView && <QuickView product={product} onClose={() => setQuickView(false)} />}
     </article>;
 };
 

@@ -11,10 +11,10 @@ import Message from '../components/Message';
 import Rating from '../components/Rating';
 import { toast } from 'react-toastify';
 import { FiArrowLeft, FiMinus, FiPlus, FiShoppingCart } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import ImageWithFallback from '../components/ImageWithFallback';
 import { imageUrl as resolveImageUrl } from '../utils/urls';
-import heroImage from '../hero.png';
+import { editorialFeature } from '../lib/sceneAssets';
 
 const ProductScreen = () => {
     const { id: productId } = useParams();
@@ -89,65 +89,34 @@ const ProductScreen = () => {
                     </Link>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        {/* Product Image Section - Sticky on Desktop */}
+                        
                         <div className="lg:sticky lg:top-32 h-fit">
                             <div className="lg:sticky lg:top-32 h-fit">
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ duration: 0.5 }}
                                     className="bg-[#F5F5F7] rounded-3xl overflow-hidden aspect-square flex items-center justify-center p-8"
                                 >
-                                    {/* <ImageWithFallback
-                                        src={product.image}
-                                        alt={product.name}
-                                        className="w-full h-full object-contain mix-blend-multiply transition-transform hover:scale-105 duration-500"
-                                    /> */}
-                                    {/* <ImageWithFallback
-                                    src={`${product.image.replace(/\\/g, "/")}`}
-                                    alt={product.name}
-                                    className="w-full h-full object-contain"
-                                    /> */}
-                                    {/* <ImageWithFallback
-                                        src={
-                                        product.image
-                                          ? `${product.image.replace(/\\/g, "/")}`
-                                       : "/images/placeholder.jpg"
-                                         }
-                                        alt={product.name}
-                                        /> */}
+                                    
+                                    
+                                    
 
-                                        {/* <ImageWithFallback
-                                         src={
-                                        product.image?.startsWith("http")
-                                        ? product.image
-                                        : `${product.image.replace(/\\/g, "/")}`
-                                        }
-                                        alt={product.name}
-                                       /> */}
                                         
-                                         {/* <ImageWithFallback 
                                         
-      src={imageUrl}
-    alt={product.name}
-    className={`object-contain mix-blend-multiply ${
-        pageClasses.image || "transition-transform duration-500 group-hover:scale-105"
-    } ${isHorizontal ? "h-32 w-auto" : "h-full w-full"} ${
-        rounded ? "rounded-[2rem]" : ""
-    }`}
-                                         /> */}
+                                         
                                          <ImageWithFallback
     src={imageUrl}
     alt={product.name}
     className="w-full h-full object-contain"
 />
-                                </motion.div>
+                                </Motion.div>
                             </div>
                         </div>
 
-                        {/* Product Info Section */}
+                        
                         <div className="flex flex-col">
-                            <motion.div
+                            <Motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.2 }}
@@ -184,7 +153,7 @@ const ProductScreen = () => {
                                     </div>
                                 )}
 
-                                {/* Add to Cart Box */}
+                                
                                 <div className="p-8 rounded-3xl border border-gray-100 bg-white shadow-xl shadow-gray-100/50 mb-12">
                                     <div className="flex flex-col space-y-6">
                                         <div className="flex items-center justify-between">
@@ -219,29 +188,29 @@ const ProductScreen = () => {
                                         </button>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </Motion.div>
 
-                            {/* Mid-Page Hero Banner */}
-                            <motion.div
+                            
+                            <Motion.div
                                 initial={{ opacity: 0, y: 30 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8 }}
                                 className="my-16 -mx-6 lg:-mx-16"
                             >
                                 <div className="relative h-[60vh] w-full overflow-hidden bg-black text-white flex items-center justify-center rounded-3xl">
-                                    {/* Background Image */}
+                                    
                                     <div className="absolute inset-0 z-0">
                                         <img
-                                            src={heroImage}
-                                            alt="Hero Banner"
+                                            src={editorialFeature}
+                                            alt="LuxeStore campaign"
                                             className="w-full h-full object-cover opacity-70"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60"></div>
                                     </div>
 
-                                    {/* Content Overlay */}
+                                    
                                     <div className="relative z-10 text-center px-6">
-                                        <motion.div
+                                        <Motion.div
                                             initial={{ opacity: 0, y: 20 }}
                                             whileInView={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.8, delay: 0.3 }}
@@ -259,12 +228,12 @@ const ProductScreen = () => {
                                             >
                                                 Shop Collection
                                             </Link>
-                                        </motion.div>
+                                        </Motion.div>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </Motion.div>
 
-                            {/* Reviews Section */}
+                            
                             <div className="mt-10 pt-10 border-t border-gray-100">
                                 <h3 className="text-2xl font-heading font-bold mb-8">Customer Reviews</h3>
                                 {product.reviews.length === 0 && <Message variant="info">No reviews yet. Be the first!</Message>}

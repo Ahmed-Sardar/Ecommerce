@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion as Motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowDown, FiSearch } from 'react-icons/fi';
 
 const categoryMeta = {
@@ -70,24 +70,24 @@ const HeroSearch = ({ keyword }) => {
     return (
         <div className="relative w-full h-screen overflow-hidden bg-black">
             {/* Background */}
-            <motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
+            <Motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
                 <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url(${meta.bg})` }}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-r ${meta.overlay}`} />
                 <div className="absolute inset-0 bg-black/35" />
-            </motion.div>
+            </Motion.div>
 
             {/* Content */}
-            <motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
+            <Motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
                 <div className="container mx-auto px-8 md:px-16 max-w-6xl">
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                     >
-                        <motion.div
+                        <Motion.div
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2, duration: 0.5 }}
@@ -100,9 +100,9 @@ const HeroSearch = ({ keyword }) => {
                             >
                                 {meta.label ? meta.label : 'Search Results'}
                             </span>
-                        </motion.div>
+                        </Motion.div>
 
-                        <motion.h1
+                        <Motion.h1
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.35, duration: 0.7 }}
@@ -117,9 +117,9 @@ const HeroSearch = ({ keyword }) => {
                             {meta.label && (
                                 <> <br /><span className="text-white/60 text-3xl md:text-4xl font-light">Collection</span></>
                             )}
-                        </motion.h1>
+                        </Motion.h1>
 
-                        <motion.p
+                        <Motion.p
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5, duration: 0.5 }}
@@ -129,18 +129,18 @@ const HeroSearch = ({ keyword }) => {
                                 ? `Explore our curated ${meta.label.toLowerCase()} collection. Scroll down to browse all products.`
                                 : `Showing all products matching "${keyword}". Scroll down to see results.`
                             }
-                        </motion.p>
-                    </motion.div>
+                        </Motion.p>
+                    </Motion.div>
                 </div>
-            </motion.div>
+            </Motion.div>
 
             {/* Scroll cue */}
-            <motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
+            <Motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
                 <span className="text-white/50 text-[10px] tracking-[0.2em] uppercase">Scroll to Discover</span>
-                <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
+                <Motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
                     <FiArrowDown className="text-white/50 text-lg" />
-                </motion.div>
-            </motion.div>
+                </Motion.div>
+            </Motion.div>
         </div>
     );
 };

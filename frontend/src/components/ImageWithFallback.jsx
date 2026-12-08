@@ -1,34 +1,26 @@
-import { useState, useEffect } from 'react';
 import { imageUrl } from '../utils/urls';
 
-const ImageWithFallback = ({ src, alt, className, ...props }) => {
-    // Normalization logic: handled by parent or passed as 'src'. 
-    // If 'src' is missing, we immediately fallback.
-    const [imgSrc, setImgSrc] = useState(src || '/images/placeholder.svg');
-    const [hasError, setHasError] = useState(false);
+const FALLBACK = '/images/placeholder.svg';
 
-    useEffect(() => {
-        setImgSrc(src || '/images/placeholder.svg');
-        setHasError(false);
-    }, [src]);
-
-    const handleError = () => {
-        if (!hasError) {
-            setHasError(true);
-            setImgSrc('/images/placeholder.svg');
-        }
-    };
-
-    return (
-        <img
-            {...props}
-            src={imageUrl(imgSrc)}
-            alt={alt || 'Product image'}
-            className={`${className} ${hasError ? 'object-contain p-4 bg-gray-50' : ''}`}
-            onError={handleError}
-            loading="lazy"
-        />
-    );
-};
+/**
+ * Plain image with one shared fallback. State lives in the DOM (browser reloads
+ * the src when the prop changes), so changing products never cascades renders.
+ */
+const ImageWithFallback = ({ src, alt, className = '', onError, loading = 'lazy', ...props }) => (
+    <img
+        {...props}
+        src={imageUrl(src || FALLBACK)}
+        alt={alt || 'Product image'}
+        className={className}
+        loading={loading}
+        decoding="async"
+        onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = FALLBACK;
+            event.currentTarget.classList.add('object-contain', 'p-4', 'bg-gray-50');
+            onError?.(event);
+        }}
+    />
+);
 
 export default ImageWithFallback;

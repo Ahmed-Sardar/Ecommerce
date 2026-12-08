@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { FiArrowDown } from 'react-icons/fi';
 
@@ -12,7 +12,7 @@ const FlipCard = ({ front, back, delay = 0, dark = false }) => {
     }, [delay]);
     return (
         <div style={{ perspective: 800 }} className="w-24 h-32 cursor-pointer" onClick={() => setFlipped(f => !f)}>
-            <motion.div
+            <Motion.div
                 style={{ transformStyle: 'preserve-3d' }}
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -30,7 +30,7 @@ const FlipCard = ({ front, back, delay = 0, dark = false }) => {
                 >
                     {back}
                 </div>
-            </motion.div>
+            </Motion.div>
         </div>
     );
 };
@@ -83,7 +83,7 @@ const HeroPage2 = () => {
         <div className="relative w-full h-screen overflow-hidden bg-[#f5f0e8]">
             {/* Background photo */}
             <AnimatePresence mode="wait">
-                <motion.div
+                <Motion.div
                     key={current}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -91,21 +91,21 @@ const HeroPage2 = () => {
                     transition={{ duration: 1 }}
                     className="absolute inset-0"
                 >
-                    <motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
+                    <Motion.div style={{ y: bgY }} className="absolute inset-0 scale-110">
                         <div
                             className="absolute inset-0 bg-cover bg-center"
                             style={{ backgroundImage: `url(${slide.bg})` }}
                         />
                         {/* Warm light overlay — right side stays visible, left gets cream overlay */}
                         <div className="absolute inset-0 bg-gradient-to-r from-[#f5f0e8] via-[#f5f0e8]/80 to-transparent" />
-                    </motion.div>
-                </motion.div>
+                    </Motion.div>
+                </Motion.div>
             </AnimatePresence>
 
             {/* Content */}
-            <motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
+            <Motion.div style={{ y: textY, opacity: fadeOut }} className="relative z-10 h-full flex items-center">
                 <AnimatePresence mode="wait">
-                    <motion.div
+                    <Motion.div
                         key={current}
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -114,34 +114,34 @@ const HeroPage2 = () => {
                         className="container mx-auto px-8 md:px-16 max-w-6xl"
                     >
                         <div className="max-w-xl">
-                            <motion.span
+                            <Motion.span
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2, duration: 0.5 }}
                                 className="block text-xs font-semibold tracking-[0.3em] uppercase text-[#8a7a6a] mb-5"
                             >
                                 {slide.tagline}
-                            </motion.span>
+                            </Motion.span>
 
-                            <motion.h1
+                            <Motion.h1
                                 initial={{ opacity: 0, y: 24 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.35, duration: 0.7 }}
                                 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-[#1a1a1a] leading-[1.05] mb-6 whitespace-pre-line"
                             >
                                 {slide.headline}
-                            </motion.h1>
+                            </Motion.h1>
 
-                            <motion.p
+                            <Motion.p
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.5, duration: 0.5 }}
                                 className="text-[#5a4a3a] text-base md:text-lg max-w-sm mb-10 leading-relaxed font-light"
                             >
                                 {slide.description}
-                            </motion.p>
+                            </Motion.p>
 
-                            <motion.div
+                            <Motion.div
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.65, duration: 0.5 }}
@@ -154,10 +154,10 @@ const HeroPage2 = () => {
                                     {slide.cta.text}
                                     <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">→</span>
                                 </Link>
-                            </motion.div>
+                            </Motion.div>
 
                             {/* Flip cards row */}
-                            <motion.div
+                            <Motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.8, duration: 0.5 }}
@@ -166,11 +166,11 @@ const HeroPage2 = () => {
                                 <FlipCard front={slide.flipFront} back={slide.flipBack} delay={0} />
                                 <FlipCard front="2026" back="SALE" delay={200} />
                                 <FlipCard front="NEW" back="IN" delay={400} />
-                            </motion.div>
+                            </Motion.div>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </AnimatePresence>
-            </motion.div>
+            </Motion.div>
 
             {/* Dots */}
             <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-20">
@@ -182,12 +182,12 @@ const HeroPage2 = () => {
             </div>
 
             {/* Scroll cue */}
-            <motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
+            <Motion.div style={{ opacity: fadeOut }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
                 <span className="text-[#8a7a6a] text-[10px] tracking-[0.2em] uppercase">Scroll to Discover</span>
-                <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
+                <Motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
                     <FiArrowDown className="text-[#8a7a6a] text-lg" />
-                </motion.div>
-            </motion.div>
+                </Motion.div>
+            </Motion.div>
         </div>
     );
 };

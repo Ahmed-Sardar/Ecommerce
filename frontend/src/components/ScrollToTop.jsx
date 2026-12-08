@@ -1,19 +1,20 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollToElement, scrollToTop } from '../lib/scrollController';
 
 const ScrollToTop = () => {
     const { pathname, hash } = useLocation();
 
     useEffect(() => {
         if (!hash) {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            return;
+            scrollToTop();
+            return undefined;
         }
         let observer;
         const findSection = () => {
             const target = document.getElementById(hash.slice(1));
             if (!target) return false;
-            target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            scrollToElement(target);
             observer?.disconnect();
             return true;
         };
