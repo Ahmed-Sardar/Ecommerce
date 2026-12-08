@@ -27,6 +27,12 @@ const productSchema = mongoose.Schema(
             type: String,
             required: true,
         },
+        sku: {
+            type: String,
+            unique: true,
+            sparse: true,
+            trim: true,
+        },
         image: {
             type: String,
             required: true,
@@ -64,6 +70,18 @@ const productSchema = mongoose.Schema(
             type: Number,
             required: true,
             default: 0,
+        },
+        originalPrice: {
+            type: Number,
+        },
+        colors: [String],
+        isFeatured: {
+            type: Boolean,
+            default: false,
+        },
+        isDemo: {
+            type: Boolean,
+            default: false,
         },
         countInStock: {
             type: Number,

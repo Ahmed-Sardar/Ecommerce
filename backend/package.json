@@ -9,6 +9,7 @@
     "dev": "nodemon server.js",
     "data:import": "node seed/seed.js",
     "data:destroy": "node seed/seed.js -d",
+    "data:demo": "node seed/demo-seed.js",
     "test": "jest --detectOpenHandles"
   },
   "dependencies": {
