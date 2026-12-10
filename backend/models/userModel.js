@@ -29,13 +29,14 @@ const userSchema = mongoose.Schema(
 
 // Method to verify password
 userSchema.methods.matchPassword = async function (enteredPassword) {
-    return await bcrypt.compare(enteredPassword, this.password);
+    if (typeof enteredPassword !== 'string') return false;
+    return bcrypt.compare(enteredPassword, this.password);
 };
 
 // Pre-save hook to hash password
 userSchema.pre('save', async function (next) {
     if (!this.isModified('password')) {
-        next();
+        return next();
     }
 
     const salt = await bcrypt.genSalt(10);

@@ -124,7 +124,7 @@ const CinematicHero = ({ product }) => {
 
                     {product && (
                         <Motion.div className="hero-card" style={reduced ? undefined : { x: cardX }}>
-                            <img src={productImage(product.image, 200)} alt="" loading="lazy" decoding="async" />
+                            <img src={productImage(product.image, 200)} alt="" loading="eager" decoding="async" />
                             <div>
                                 <span className="hero-card-label">IN THE SPOTLIGHT</span>
                                 <strong>{product.name}</strong>

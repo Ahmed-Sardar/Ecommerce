@@ -21,13 +21,22 @@ const mapFile = path.join(__dirname, 'cloudinary_image_map.json');
 
 const importData = async () => {
     try {
+        const adminEmail = process.env.SEED_ADMIN_EMAIL;
+        const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+        if (!adminEmail || !adminPassword) {
+            throw new Error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD before importing seed data.');
+        }
+
         await Order.deleteMany();
         await Product.deleteMany();
         await User.deleteMany();
 
         // await User.insertMany(users); // insertMany prevents pre-save hooks (middleware) from running
         const createdUsers = [];
-        for (const user of users) {
+        for (const user of [
+            { name: 'Admin User', email: adminEmail, password: adminPassword, isAdmin: true },
+            ...users,
+        ]) {
             const createdUser = await User.create(user);
             createdUsers.push(createdUser);
         }

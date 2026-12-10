@@ -14,6 +14,10 @@ const generateToken = (userId) => {
 // @access  Public
 const authUser = asyncHandler(async (req, res) => {
     const { email, password } = req.body;
+    if (typeof email !== 'string' || typeof password !== 'string') {
+        res.status(400);
+        throw new Error('Email and password are required');
+    }
 
     const user = await User.findOne({ email });
 
@@ -36,6 +40,10 @@ const authUser = asyncHandler(async (req, res) => {
 // @access  Public
 const registerUser = asyncHandler(async (req, res) => {
     const { name, email, password } = req.body;
+    if (![name, email, password].every((value) => typeof value === 'string' && value.trim())) {
+        res.status(400);
+        throw new Error('Name, email, and password are required');
+    }
 
     const userExists = await User.findOne({ email });
 
@@ -116,7 +124,7 @@ const updateUserProfile = asyncHandler(async (req, res) => {
 // @route   GET /api/users
 // @access  Private/Admin
 const getUsers = asyncHandler(async (req, res) => {
-    const users = await User.find({});
+    const users = await User.find({}).select('-password');
     res.json(users);
 });
 

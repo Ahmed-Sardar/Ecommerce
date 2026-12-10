@@ -16,7 +16,6 @@ const LoginScreen = () => {
     const [passwordFocused, setPasswordFocused] = useState(false);
     const [showForgotPassword, setShowForgotPassword] = useState(false);
     const [resetEmail, setResetEmail] = useState('');
-    const [resetSent, setResetSent] = useState(false);
     const [loginSuccess, setLoginSuccess] = useState(false);
     const [errors, setErrors] = useState({});
 
@@ -64,13 +63,12 @@ const LoginScreen = () => {
 
     const handleForgotPassword = async (e) => {
         e.preventDefault();
-        // Simulate password reset
-        setResetSent(true);
-        setTimeout(() => {
-            setShowForgotPassword(false);
-            setResetSent(false);
-            setResetEmail('');
-        }, 3000);
+        toast.error('Password recovery is not configured yet. Please contact the store for help accessing your account.');
+    };
+
+    const continueWithEmail = () => {
+        toast.info('Google and Facebook sign-in need provider setup. Continue with your email and password for now.');
+        document.getElementById('login-email')?.focus();
     };
 
     return (
@@ -154,6 +152,7 @@ const LoginScreen = () => {
                                     className="space-y-3 mb-6 pointer-events-auto"
                                 >
                                     <Motion.button
+                                        onClick={continueWithEmail}
                                         whileHover={{ scale: 1.02, backgroundColor: "rgba(219, 68, 55, 0.1)" }}
                                         whileTap={{ scale: 0.98 }}
                                         className="w-full bg-white/5 hover:bg-red-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
@@ -169,6 +168,7 @@ const LoginScreen = () => {
                                     </Motion.button>
                                     
                                     <Motion.button
+                                        onClick={continueWithEmail}
                                         whileHover={{ scale: 1.02, backgroundColor: "rgba(24, 119, 242, 0.1)" }}
                                         whileTap={{ scale: 0.98 }}
                                         className="w-full bg-white/5 hover:bg-blue-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
@@ -209,6 +209,7 @@ const LoginScreen = () => {
                                         className="relative"
                                     >
                                         <Motion.input
+                                            id="login-email"
                                             type="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
@@ -389,11 +390,10 @@ const LoginScreen = () => {
                             >
                                 <div className="text-center mb-8">
                                     <h2 className="text-2xl font-bold text-white mb-2">Reset Password</h2>
-                                    <p className="text-white/70">Enter your email to receive reset instructions</p>
+                                    <p className="text-white/70">Password recovery is not available yet. Contact the store for help.</p>
                                 </div>
 
-                                {!resetSent ? (
-                                    <form onSubmit={handleForgotPassword} className="space-y-6 pointer-events-auto">
+                                <form onSubmit={handleForgotPassword} className="space-y-6 pointer-events-auto">
                                         <Motion.div
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
@@ -427,25 +427,7 @@ const LoginScreen = () => {
                                         >
                                             Send Reset Link
                                         </Motion.button>
-                                    </form>
-                                ) : (
-                                    <Motion.div
-                                        initial={{ scale: 0.8, opacity: 0 }}
-                                        animate={{ scale: 1, opacity: 1 }}
-                                        className="text-center py-8"
-                                    >
-                                        <Motion.div
-                                            initial={{ scale: 0 }}
-                                            animate={{ scale: 1 }}
-                                            transition={{ delay: 0.2, type: "spring" }}
-                                            className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
-                                        >
-                                            <FaCheck className="text-white text-2xl" />
-                                        </Motion.div>
-                                        <h3 className="text-xl font-semibold text-white mb-2">Email Sent!</h3>
-                                        <p className="text-white/70">Check your inbox for reset instructions</p>
-                                    </Motion.div>
-                                )}
+                                </form>
 
                                 <button
                                     onClick={() => setShowForgotPassword(false)}

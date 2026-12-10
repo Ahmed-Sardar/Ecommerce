@@ -44,6 +44,12 @@ const RegisterScreen = () => {
     const redirect = sp.get('redirect') || '/';
     const passwordStrength = passwordStrengthOf(formData.password);
 
+    const continueWithEmail = () => {
+        setCurrentStep(1);
+        toast.info('Google and Facebook sign-in need provider setup. Create your account with email for now.');
+        requestAnimationFrame(() => document.getElementById('register-email')?.focus());
+    };
+
     useEffect(() => {
         if (userInfo) {
             navigate(redirect);
@@ -248,6 +254,7 @@ const RegisterScreen = () => {
                             className="space-y-3 mb-6 pointer-events-auto"
                         >
                             <Motion.button
+                                onClick={continueWithEmail}
                                 whileHover={{ scale: 1.02, backgroundColor: "rgba(219, 68, 55, 0.1)" }}
                                 whileTap={{ scale: 0.98 }}
                                 className="w-full bg-white/5 hover:bg-red-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
@@ -263,6 +270,7 @@ const RegisterScreen = () => {
                             </Motion.button>
                             
                             <Motion.button
+                                onClick={continueWithEmail}
                                 whileHover={{ scale: 1.02, backgroundColor: "rgba(24, 119, 242, 0.1)" }}
                                 whileTap={{ scale: 0.98 }}
                                 className="w-full bg-white/5 hover:bg-blue-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
@@ -371,6 +379,7 @@ const RegisterScreen = () => {
                                         className="relative"
                                     >
                                         <Motion.input
+                                            id="register-email"
                                             type="email"
                                             value={formData.email}
                                             onChange={(e) => handleInputChange('email', e.target.value)}

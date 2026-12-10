@@ -18,9 +18,10 @@ const GlassScene = ({ product }) => (
                 <div className="glass-media">
                     {product && (
                         <img
-                            src={productImage(product.image, 1400)}
+                            src={productImage(product.image, 1000)}
                             alt={product.name}
-                            loading="lazy"
+                            loading="eager"
+                            fetchPriority="high"
                             decoding="async"
                         />
                     )}

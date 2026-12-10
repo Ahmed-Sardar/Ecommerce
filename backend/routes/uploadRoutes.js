@@ -3,6 +3,7 @@ import express from 'express';
 import multer from 'multer';
 import cloudinary from 'cloudinary';
 import { createRequire } from 'module';
+import { protect, admin } from '../middleware/authMiddleware.js';
 const require = createRequire(import.meta.url);
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
@@ -31,14 +32,14 @@ const localStorage = multer.diskStorage({
 });
 
 function checkFileType(file, cb) {
-    const filetypes = /jpg|jpeg|png/;
-    const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = filetypes.test(file.mimetype);
+    const filetypes = /\.(jpg|jpeg|png)$/i;
+    const extname = filetypes.test(path.extname(file.originalname));
+    const mimetype = /^image\/(jpeg|png)$/i.test(file.mimetype);
 
     if (extname && mimetype) {
         return cb(null, true);
     } else {
-        cb('Images only!');
+        cb(new Error('Only JPEG and PNG images are allowed'));
     }
 }
 
@@ -70,6 +71,7 @@ const getUploadMiddleware = () => {
 
     return multer({
         storage: localStorage,
+        limits: { fileSize: 5 * 1024 * 1024, files: 1 },
         fileFilter(req, file, cb) {
             checkFileType(file, cb);
         },
@@ -109,15 +111,10 @@ const getUploadMiddleware = () => {
 //         }
 //     });
 
-router.post('/', (req, res) => {
-    console.log("Cloudinary Name:", process.env.CLOUDINARY_CLOUD_NAME);
-console.log("Using Cloudinary:", !!process.env.CLOUDINARY_CLOUD_NAME);
+router.post('/', protect, admin, (req, res) => {
     const upload = getUploadMiddleware();
 
     upload.single('image')(req, res, (err) => {
-        console.log("Upload Error:", err);
-        console.log("File:", req.file);
-
         if (err) {
             return res.status(400).json({
                 message: err.message || err,
