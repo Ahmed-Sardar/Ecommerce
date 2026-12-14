@@ -1,6 +1,10 @@
 import asyncHandler from 'express-async-handler';
 import User from '../models/userModel.js';
 import jwt from 'jsonwebtoken';
+import { OAuth2Client } from 'google-auth-library';
+import { randomBytes } from 'crypto';
+
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 // Generate JWT
 const generateToken = (userId) => {
@@ -33,6 +37,57 @@ const authUser = asyncHandler(async (req, res) => {
         res.status(401);
         throw new Error('Invalid email or password');
     }
+});
+
+// @desc    Verify a Google ID token and sign in or create the matching account
+// @route   POST /api/users/google
+// @access  Public
+const authGoogleUser = asyncHandler(async (req, res) => {
+    const { credential } = req.body;
+    if (!process.env.GOOGLE_CLIENT_ID) {
+        res.status(503);
+        throw new Error('Google sign-in is not configured on the server');
+    }
+    if (typeof credential !== 'string' || !credential) {
+        res.status(400);
+        throw new Error('Google credential is required');
+    }
+
+    let ticket;
+    try {
+        ticket = await googleClient.verifyIdToken({
+            idToken: credential,
+            audience: process.env.GOOGLE_CLIENT_ID,
+        });
+    } catch {
+        res.status(401);
+        throw new Error('Google sign-in could not be verified. Please try again.');
+    }
+
+    const profile = ticket.getPayload();
+    if (!profile?.email || !profile.email_verified) {
+        res.status(401);
+        throw new Error('Google did not provide a verified email address');
+    }
+
+    const email = profile.email.toLowerCase();
+    let user = await User.findOne({ email });
+    if (!user) {
+        user = await User.create({
+            name: profile.name || email.split('@')[0],
+            email,
+            // Google-authenticated users do not use a local password.
+            password: randomBytes(48).toString('hex'),
+        });
+    }
+
+    res.json({
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        isAdmin: user.isAdmin,
+        token: generateToken(user._id),
+    });
 });
 
 // @desc    Register a new user
@@ -160,6 +215,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 
 export {
     authUser,
+    authGoogleUser,
     registerUser,
     getUserProfile,
     updateUserProfile,

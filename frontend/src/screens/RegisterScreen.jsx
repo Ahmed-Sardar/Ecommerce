@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
-import { useRegisterMutation } from '../slices/usersApiSlice';
+import { useGoogleLoginMutation, useRegisterMutation } from '../slices/usersApiSlice';
 import { setCredentials } from '../slices/authSlice';
 import { toast } from 'react-toastify';
 import { FaGoogle, FaFacebook, FaEye, FaEyeSlash, FaCheck, FaTimes, FaUser, FaEnvelope, FaLock, FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import '../styles/auth-animations.css';
+import { requestGoogleCredential } from '../utils/googleSignIn';
 
 const passwordStrengthOf = (password) => {
     let strength = 0;
@@ -36,6 +37,7 @@ const RegisterScreen = () => {
     const navigate = useNavigate();
 
     const [register, { isLoading }] = useRegisterMutation();
+    const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
     const { userInfo } = useSelector((state) => state.auth);
 
@@ -46,8 +48,19 @@ const RegisterScreen = () => {
 
     const continueWithEmail = () => {
         setCurrentStep(1);
-        toast.info('Google and Facebook sign-in need provider setup. Create your account with email for now.');
+        toast.info('Facebook sign-in is not configured yet. Create your account with email for now.');
         requestAnimationFrame(() => document.getElementById('register-email')?.focus());
+    };
+
+    const handleGoogleLogin = async () => {
+        try {
+            const credential = await requestGoogleCredential();
+            const user = await googleLogin(credential).unwrap();
+            dispatch(setCredentials(user));
+            navigate(redirect);
+        } catch (err) {
+            toast.error(err?.data?.message || err.message || 'Google sign-in failed. Please try again.');
+        }
     };
 
     useEffect(() => {
@@ -254,7 +267,8 @@ const RegisterScreen = () => {
                             className="space-y-3 mb-6 pointer-events-auto"
                         >
                             <Motion.button
-                                onClick={continueWithEmail}
+                                onClick={handleGoogleLogin}
+                                disabled={isGoogleLoading}
                                 whileHover={{ scale: 1.02, backgroundColor: "rgba(219, 68, 55, 0.1)" }}
                                 whileTap={{ scale: 0.98 }}
                                 className="w-full bg-white/5 hover:bg-red-500/10 border border-white/20 rounded-xl py-3 px-4 flex items-center justify-center space-x-3 text-white transition-all duration-300 group social-button glass-hover pointer-events-auto cursor-pointer"
@@ -266,7 +280,7 @@ const RegisterScreen = () => {
                                 >
                                     <FaGoogle className="text-red-400 group-hover:text-red-300" />
                                 </Motion.div>
-                                <span>Continue with Google</span>
+                                <span>{isGoogleLoading ? 'Connecting…' : 'Continue with Google'}</span>
                             </Motion.button>
                             
                             <Motion.button
