@@ -11,10 +11,10 @@ export const usersApiSlice = apiSlice.injectEndpoints({
             }),
         }),
         googleLogin: builder.mutation({
-            query: (credential) => ({
+            query: (code) => ({
                 url: `${USERS_URL}/google`,
                 method: 'POST',
-                body: { credential },
+                body: { code },
             }),
         }),
         register: builder.mutation({

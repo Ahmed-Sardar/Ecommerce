@@ -23,16 +23,21 @@ export const requestGoogleCredential = async () => {
 
     await loadGoogleScript();
     return new Promise((resolve, reject) => {
-        window.google.accounts.id.initialize({
+        // Code UX opens a user-initiated popup on each click and can be reopened
+        // after the user closes it; One Tap prompts may be suppressed after dismissal.
+        const codeClient = window.google.accounts.oauth2.initCodeClient({
             client_id: clientId,
-            callback: ({ credential }) => credential
-                ? resolve(credential)
-                : reject(new Error('Google did not return a sign-in credential. Please try again.')),
+            scope: 'openid email profile',
+            ux_mode: 'popup',
+            callback: ({ code, error, error_description: description }) => {
+                if (code) resolve(code);
+                else reject(new Error(description || error || 'Google sign-in was cancelled. Please try again.'));
+            },
+            error_callback: ({ type }) => reject(new Error(
+                type === 'popup_closed' ? 'Google sign-in was closed. Click Continue with Google to reopen it.' :
+                    'The Google sign-in popup could not be opened. Allow popups for this site and try again.'
+            )),
         });
-        window.google.accounts.id.prompt((notification) => {
-            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-                reject(new Error('Google sign-in popup was blocked or dismissed. Allow popups and try again.'));
-            }
-        });
+        codeClient.requestCode();
     });
 };

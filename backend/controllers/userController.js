@@ -4,7 +4,6 @@ import jwt from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import { randomBytes } from 'crypto';
 
-const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 // Generate JWT
 const generateToken = (userId) => {
@@ -43,28 +42,35 @@ const authUser = asyncHandler(async (req, res) => {
 // @route   POST /api/users/google
 // @access  Public
 const authGoogleUser = asyncHandler(async (req, res) => {
-    const { credential } = req.body;
-    if (!process.env.GOOGLE_CLIENT_ID) {
+    const { code } = req.body;
+    if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
         res.status(503);
-        throw new Error('Google sign-in is not configured on the server');
+        throw new Error('Google sign-in requires GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET on the server');
     }
-    if (typeof credential !== 'string' || !credential) {
+    if (typeof code !== 'string' || !code) {
         res.status(400);
-        throw new Error('Google credential is required');
+        throw new Error('Google authorization code is required');
     }
 
-    let ticket;
+    let profile;
     try {
-        ticket = await googleClient.verifyIdToken({
-            idToken: credential,
+        const googleClient = new OAuth2Client(
+            process.env.GOOGLE_CLIENT_ID,
+            process.env.GOOGLE_CLIENT_SECRET,
+            'postmessage'
+        );
+        const { tokens } = await googleClient.getToken({ code, redirect_uri: 'postmessage' });
+        if (!tokens.id_token) throw new Error('Google did not return an ID token');
+        const ticket = await googleClient.verifyIdToken({
+            idToken: tokens.id_token,
             audience: process.env.GOOGLE_CLIENT_ID,
         });
+        profile = ticket.getPayload();
     } catch {
         res.status(401);
         throw new Error('Google sign-in could not be verified. Please try again.');
     }
 
-    const profile = ticket.getPayload();
     if (!profile?.email || !profile.email_verified) {
         res.status(401);
         throw new Error('Google did not provide a verified email address');
